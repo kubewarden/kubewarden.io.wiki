@@ -18,10 +18,21 @@
 
 ** Missing signatures?
 
-- Include ~verify-image-signatures~ policy in ~kubewarden-defaults~?
-  - Have two policy servers? Signed and unsigned
-    - Easier for users running their own policies
-- kwctl, policy-server, kubewarden-controller, helm-charts: tentative no
+~~ - Include ~verify-image-signatures~ policy in ~kubewarden-defaults~? ~~
+~~  - Have two policy servers? Signed and unsigned ~~
+~~    - Easier for users running their own policies ~~
+
+**Update:** we don't think we should have this policy added to the default ones, there aren't yet many container images signed with sigstore. The risk of breaking a cluster is too high.
+
+Sign our own artifacts:
+
+| Component              | Mandatory     |   Notes |
+|------------------------+---------------+---------|
+| kwctl binaries        | Yes            | |
+| policy server container image     | Yes            | |
+| kubewarden controller container image  | Yes            | |
+| Helm | Tentative yes | Research how mature/viable is to helm install from an OCI registry |
+
 
 ** Load testing
    Blocker: tentative no
@@ -31,11 +42,11 @@
 ** QA
 ** API updates
 
-| Component     | Blocking v1?                      |
-|---------------+-----------------------------------|
-| CRDs          | tentative yes + "tag" new version |
-| Helm charts   | no                                |
-| CLI arguments | no                                |
+| Component     | Blocking v1?                      | Notes |
+|---------------+-----------------------------------+-------|
+| CRDs          | tentative yes + "tag" new version | Transition from alpha to beta |
+| Helm charts   | no                                ||
+| CLI arguments | no                                ||
 
 ** Threat model
    Should we fix all issues? Tentative no
