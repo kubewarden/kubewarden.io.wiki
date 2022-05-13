@@ -45,8 +45,8 @@ Sign our own artifacts:
 | Component     | Blocking v1?                      | Notes |
 |---------------+-----------------------------------+-------|
 | CRDs          | tentative yes + "tag" new version | Transition from alpha to beta |
-| Helm charts   | no                                ||
-| CLI arguments | no                                ||
+| Helm charts   | no                                | |
+| CLI arguments | no                                | |
 
 ** Threat model
    Should we fix all issues? Tentative no
